@@ -15,9 +15,6 @@ services:
       dockerfile: Dockerfile
     ports:
       - "8080:8080"
-    environment:
-      OTEL_EXPORTER_OTLP_ENDPOINT: http://tempo:4318
-      SPRING_PROFILES_ACTIVE: docker
     volumes:
       - ./src/main/resources/application.yaml:/app/config/application.yaml
     depends_on:
@@ -41,6 +38,7 @@ services:
     command: -config.file=/etc/loki/local-config.yaml
     volumes:
       - ./loki-config.yaml:/etc/loki/local-config.yaml
+      - ./loki-data:/loki
     ports:
       - "3100:3100"
 
@@ -60,8 +58,9 @@ services:
     volumes:
       - ./tempo.yaml:/etc/tempo/tempo.yaml
     ports:
-      - "4318:4318"   # OTLP HTTP
-      - "3200:3200"   # Tempo query endpoint (for Grafana)
+      - "4318:4318"
+      - "3200:3200"
+      - "7946:7946"
 
   grafana:
     image: grafana/grafana:latest

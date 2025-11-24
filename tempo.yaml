@@ -1,11 +1,19 @@
 server:
   http_listen_port: 3200
+  grpc_listen_port: 9095
+  log_level: info
+
+memberlist:
+  bind_port: 7946
+  join_members:
+    - tempo:7946
 
 distributor:
   receivers:
     otlp:
       protocols:
         http:
+          endpoint: 0.0.0.0:4318
 
 storage:
   trace:
@@ -20,3 +28,17 @@ compactor:
 querier:
   frontend_worker:
     frontend_address: 127.0.0.1:9095
+
+metrics_generator:
+  ring:
+    kvstore:
+      store: memberlist
+  storage:
+    path: /tmp/tempo/metrics-generator
+  processor:
+    local_blocks:
+      filter_server_spans: false
+
+overrides:
+  metrics_generator_processors:
+    - local-blocks
