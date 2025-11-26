@@ -3,7 +3,7 @@ version: "3.9"
 services:
   postgres:
     image: postgres
-    container_name: app-pg
+    container_name: my-pg
     environment:
       POSTGRES_PASSWORD: postgres
     ports:
@@ -20,7 +20,7 @@ services:
     depends_on:
       - prometheus
       - loki
-      - tempo
+      - jaeger
 
   prometheus:
     image: prom/prometheus:latest
@@ -51,16 +51,18 @@ services:
       - ./promtail-config.yaml:/etc/promtail/config.yaml
     command: -config.file=/etc/promtail/config.yaml
 
-  tempo:
-    image: grafana/tempo:latest
-    container_name: tempo
-    command: [ "-config.file=/etc/tempo/tempo.yaml" ]
+  jaeger:
+    image: jaegertracing/jaeger:2.12.0
+    container_name: jaeger
     volumes:
-      - ./tempo.yaml:/etc/tempo/tempo.yaml
+      - ./jaeger.yaml:/etc/jaeger/config.yaml
+    command:
+      - --config
+      - /etc/jaeger/config.yaml
     ports:
-      - "4318:4318"
-      - "3200:3200"
-      - "7946:7946"
+      - "16686:16686"   # Jaeger UI
+      - "4318:4318"     # OTLP HTTP
+      - "4317:4317"     # OTLP gRPC
 
   grafana:
     image: grafana/grafana:latest
@@ -73,4 +75,4 @@ services:
     depends_on:
       - prometheus
       - loki
-      - tempo
+      - jaeger

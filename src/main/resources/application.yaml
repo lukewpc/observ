@@ -12,7 +12,7 @@ management:
     tracing:
       export:
         otlp:
-          endpoint: http://tempo:4318/v1/traces
+          endpoint: http://jaeger:4318/v1/traces
 
 logging:
   level:
@@ -31,7 +31,7 @@ spring:
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
-      ddl-auto: update
+      ddl-auto: create
     properties:
       hibernate:
         format_sql: true
