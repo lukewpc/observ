@@ -8,12 +8,6 @@ management:
     sampling:
       probability: 1.0
 
-  opentelemetry:
-    tracing:
-      export:
-        otlp:
-          endpoint: http://jaeger:4318/v1/traces
-
 logging:
   level:
     root: INFO

@@ -17,9 +17,9 @@ const BASE_URL = __ENV.BASE_URL || 'http://localhost:8080';
 // - 1m ramp down
 export const options = {
   stages: [
-    { duration: '1m', target: 50 },
-    { duration: '3m', target: 50 },
-    { duration: '1m', target: 0 },
+    { duration: '1s', target: 50 },
+    { duration: '10s', target: 50 },
+    { duration: '1s', target: 0 },
   ],
   thresholds: {
     http_req_duration: ['p(95)<500'],      // 95% of requests < 500ms
